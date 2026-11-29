@@ -62,7 +62,7 @@ El backend de **GymHub** está desarrollado sobre **NestJS 12** con módulos ECM
    * **Prisma 7:** se conecta con el driver adapter `@prisma/adapter-mssql`; la URL se lee de `SQLSERVER_URL` (ver `prisma.config.ts`).
    * **Transacciones:** asignar membresía y registrar pago, y asignar o versionar una rutina, ocurren en una transacción `SERIALIZABLE` (`CRM-RNF-07`).
    * **Bitácora:** es de solo inserción; un trigger rechaza `UPDATE` y `DELETE` sobre `bitacora_auditoria`.
-   * **`seed_dev.sql`:** sedes, usuarios (contraseña `GymHub2026!`), aviso de privacidad y planes de prueba. **Solo para desarrollo.**
+   * **`seed_dev.sql`:** sedes, usuarios (contraseña `<contraseña-del-seed>`), aviso de privacidad y planes de prueba. **Solo para desarrollo.**
    * **Datos masivos:** después del seed, `npm run build && npm run semilla:masiva` llena el CRM con cientos de socios e historial (ver [Datos masivos de prueba](#datos-masivos-de-prueba)).
 
 2. **MongoDB (documental, Docker en el puerto 27017, base `gymhub_rutinas`):**
@@ -103,7 +103,7 @@ cp .env.example .env
 | `BLIND_INDEX_PEPPER` | ✅ | Pepper de los índices ciegos (mín. 16 caracteres). **No se puede cambiar** sin recalcular `correo_hash` y `telefono_hash`. |
 | `APP_TIMEZONE` | | Zona horaria del gimnasio para calcular vigencias (por defecto `America/Mexico_City`). |
 | `CONGELAMIENTO_MAX_DIAS` | | Máximo de días congelados por membresía (por defecto 90). |
-| `CORS_ORIGIN` | | Orígenes permitidos, separados por coma. En desarrollo: `"http://localhost:5173,http://10.207.144.94:5173"` (local y ZeroTier). |
+| `CORS_ORIGIN` | | Orígenes permitidos, separados por coma. En desarrollo: `"http://localhost:5173,http://<IP-ZEROTIER>:5173"` (local y ZeroTier). |
 | `PORT` | | Puerto HTTP (por defecto 3000). El servidor escucha en todas las interfaces, así que también responde en la IP de ZeroTier. |
 | `REDIS_URL` | | `redis://:<contraseña>@localhost:6379`. Activa la cola BullMQ; sin ella se sondea la tabla `notificacion`. Los caracteres especiales van codificados (`#` → `%23`). |
 | `GOOGLE_APPLICATION_CREDENTIALS` | | Ruta al JSON de la cuenta de servicio de Firebase: `"./firebase-service-account.json"`. |
@@ -134,9 +134,9 @@ cp .env.example .env
    ```bash
    npm run start:dev
    ```
-5. Inicia sesión con un usuario del seed (`admin@gymhub.dev`, `recepcion@gymhub.dev` o `entrenador@gymhub.dev`, contraseña `GymHub2026!`), desde el frontend o con:
+5. Inicia sesión con un usuario del seed (`admin@gymhub.dev`, `recepcion@gymhub.dev` o `entrenador@gymhub.dev`, contraseña `<contraseña-del-seed>`), desde el frontend o con:
    ```bash
-   curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json"         -d '{"correo":"recepcion@gymhub.dev","password":"GymHub2026!"}'
+   curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json"         -d '{"correo":"recepcion@gymhub.dev","password":"<contraseña-del-seed>"}'
    ```
    Para cambiar la contraseña de un usuario (mínimo 10 caracteres con mayúscula, minúscula, número y símbolo):
    ```bash
